@@ -1,5 +1,6 @@
 import pygame
 from constants import *
+from player import Player
 
 def main():
     print("Starting Asteroids!")
@@ -11,15 +12,24 @@ def main():
     dt = 0
 
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    x = SCREEN_WIDTH / 2
+    y = SCREEN_HEIGHT / 2
+    player = Player(x, y)
+
+    # The Game loop
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
 
         pygame.Surface.fill(screen, color=(0,0,0))
+
+        player.draw(screen)
+
         pygame.display.flip()
+
+        # cap fps to 60 and get time from last frame drawn
         dt = clock.tick(60) / 1000
-        print(dt)
     
 
     print("Starting Asteroids!")
