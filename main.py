@@ -1,6 +1,8 @@
 import pygame
 from constants import *
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 
 def main():
     print("Starting Asteroids!")
@@ -14,7 +16,18 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     x = SCREEN_WIDTH / 2
     y = SCREEN_HEIGHT / 2
+
+    # pygame groups
+    updateable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+
+    Player.containers = (updateable, drawable)
+    Asteroid.containers = (asteroids, updateable, drawable)
+    AsteroidField.containers = (updateable)
+
     player = Player(x, y)
+    asteroid_field = AsteroidField()
 
     # The Game loop
     while True:
@@ -22,20 +35,20 @@ def main():
             if event.type == pygame.QUIT:
                 return
 
+        updateable.update(dt)
+
         pygame.Surface.fill(screen, color=(0,0,0))
 
-        player.draw(screen)
-        player.update(dt)
+        for item in drawable:
+            item.draw(screen)
+        # drawable.draw(screen) this should work, but for some reason it throws:
+        # AttributeError: 'Player' object has no attribute 'image'
 
         pygame.display.flip()
 
         # cap fps to 60 and get time from last frame drawn
         dt = clock.tick(60) / 1000
     
-
-    print("Starting Asteroids!")
-    print(f"Screen width: {SCREEN_WIDTH}")
-    print(f"Screen height: {SCREEN_HEIGHT}")
 
 if __name__ == "__main__":
     main()
